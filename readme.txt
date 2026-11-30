@@ -108,6 +108,16 @@ Yes, with GateCHA 0.12.0 or later. On your GateCHA dashboard, open the key this 
 
 The token is read-only and only opens this key's statistics. It never leaves your WordPress server: the numbers are fetched server-side and kept for 10 minutes. Leave the field empty and no statistics request is made.
 
+= My visitors get "too many requests", or the countries shown are wrong. Why? =
+
+The verification is sent by your WordPress server, so your GateCHA server sees every visitor of your site as one address: they share a single rate limit (60 verifications per minute by default), and the country statistics show where your site is hosted.
+
+With GateCHA 0.14.0 or later, open the key this site uses on your GateCHA dashboard, click **Generate** next to **Verify secret**, and paste it (it starts with `gv_`) in **Settings → GateCHA → Verify Secret**. Your WordPress server then sends each visitor's IP address with the verification, so the rate limit is counted per visitor address instead of once for your whole site, and each verification is attributed to the right country. Visitors who share one public address (an office, a mobile carrier) still share a limit. GateCHA uses the address and discards it; nothing is stored. Leave the field empty and no address is sent.
+
+If your site is behind a reverse proxy or a CDN, the address your web server sees is the proxy's. Tell the plugin where the real one is with the `gatecha_client_ip` filter. Read a forwarded header only when the request really comes from your proxy, and make sure the proxy overwrites that header instead of passing on what the visitor sent. Otherwise anyone who reaches your server directly can send the header themselves and pick a new address on every request. This example trusts `X-Real-IP` only from a proxy at 10.0.0.5:
+
+`add_filter( 'gatecha_client_ip', function ( $ip ) { return ( '10.0.0.5' === $ip && isset( $_SERVER['HTTP_X_REAL_IP'] ) ) ? $_SERVER['HTTP_X_REAL_IP'] : $ip; } );`
+
 = Can I use this with a custom form? =
 
 Yes, use the `[gatecha]` shortcode to place the widget anywhere. Then verify the `altcha` POST field server-side.
@@ -145,9 +155,13 @@ One more request happens only when a **Stats Token** is saved in the settings, w
 
 4. **GET /api/v1/stats** — Called from your WordPress server, at most once every 10 minutes and only when an administrator opens the WordPress dashboard or Settings → GateCHA, to read this key's statistics (counts of challenges, verified and failed submissions per day, and per country). It sends the stats token and nothing about your visitors.
 
+One more piece of data is sent only when a **Verify Secret** is saved in the settings, which it is not by default:
+
+* **The visitor's IP address**, added to the POST /api/v1/verify call of item 2, with the verify secret. Without it, your GateCHA server sees every verification as coming from your WordPress server, so all your visitors share one rate limit and the country statistics show where your site is hosted. GateCHA uses the address for the rate limit and the country lookup, then discards it: it is not stored and not written to its logs. By default the address is the one your web server sees for the request (`REMOTE_ADDR`), and the plugin reads no forwarded header. Your own code can supply another address through the `gatecha_client_ip` filter, for a site behind a reverse proxy.
+
 One more service is contacted only if an administrator clicks **Use GateCHA Cloud** on Settings → GateCHA:
 
-5. **GateCHA Cloud** (cloud.gatecha.com), the optional hosted GateCHA. The click sends the admin's browser there with this site's address, a return address in this site's admin and a random value that protects the round trip. After sign-up and payment on that service (payments are processed by Stripe), the browser comes back with a one-time code, and your WordPress server exchanges it with cloud.gatecha.com for the GateCHA URL, API key and stats token, which it saves in the settings. From then on, GateCHA Cloud is the GateCHA server of items 1 to 4. Terms: https://gatecha.com/cgv — Privacy policy: https://gatecha.com/confidentialite
+5. **GateCHA Cloud** (cloud.gatecha.com), the optional hosted GateCHA. The click sends the admin's browser there with this site's address, a return address in this site's admin and a random value that protects the round trip. After sign-up and payment on that service (payments are processed by Stripe), the browser comes back with a one-time code, and your WordPress server exchanges it with cloud.gatecha.com for the GateCHA URL, API key, stats token and verify secret, which it saves in the settings. From then on, GateCHA Cloud is the GateCHA server of items 1 to 4. Because a verify secret is saved, each visitor's IP address is sent with the verification as described above, so that your visitors do not all share one rate limit; the service already receives that address when the visitor's browser fetches the challenge (item 1). Empty the Verify Secret field to stop sending it. Terms: https://gatecha.com/cgv — Privacy policy: https://gatecha.com/confidentialite
 
 No data is sent to any third-party service. All communication is between your WordPress installation and your own GateCHA instance at the URL you configure in Settings → GateCHA.
 

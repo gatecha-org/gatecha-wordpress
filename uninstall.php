@@ -15,6 +15,7 @@ $gatecha_options = array(
 	'gatecha_url',
 	'gatecha_api_key',
 	'gatecha_stats_token',
+	'gatecha_verify_secret',
 	'gatecha_wp_login',
 	'gatecha_wp_register',
 	'gatecha_wp_comments',

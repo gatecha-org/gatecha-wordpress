@@ -166,6 +166,14 @@ class GateCHA_Cloud {
 		update_option( GateCHA::$option_url, untrailingslashit( $url ) );
 		update_option( GateCHA::$option_api_key, $api );
 		update_option( GateCHA::$option_stats_token, $token );
+
+		// The verify secret is optional: the service only hands one over when
+		// its GateCHA can issue it. A secret left from a previous server would
+		// belong to another key, so the option is always rewritten, to empty
+		// when none came back.
+		$secret = isset( $json['verify_secret'] ) ? (string) $json['verify_secret'] : '';
+		update_option( GateCHA::$option_verify_secret, preg_match( '/^gv_[a-f0-9]{8,64}$/', $secret ) ? $secret : '' );
+
 		self::finish( 'connected' );
 	}
 
