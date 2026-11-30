@@ -71,6 +71,7 @@ with the plugin (no external CDN dependency).
 | GateCHA URL   | Base URL of GateCHA instance         | `https://gatecha.example.com`        |
 | API Key       | GateCHA API key (`gk_` prefix)       | `gk_6e16d2ff387822c52426cdb6`        |
 | Stats Token   | Optional read-only key stats token (`gs_` prefix), GateCHA 0.12.0+ | `gs_…` |
+| Verify Secret | Optional per-key verify secret (`gv_` prefix), GateCHA 0.14.0+: sends the visitor's IP on `/verify` | `gv_…` |
 | Collect Interaction Signals | Load the collector and forward `his_signals` to `/verify` (off by default) | checkbox |
 | Reject Suspected Automation | Fail verification when GateCHA flags the submission (needs the above) | checkbox |
 
@@ -135,6 +136,29 @@ dashboard widget and at the top of Settings → GateCHA. The `gk_` key cannot
 be used for this: it is public in every protected page. The response is cached
 in the `gatecha_stats_cache` transient for 10 minutes (2 on error), keyed on the
 URL and token so a settings change takes effect at once. No token, no request.
+
+## Visitor IP (verify secret)
+
+Optional, empty by default, and it needs GateCHA 0.14.0 or later.
+
+`verify()` is a server-to-server call, so GateCHA sees every visitor of the
+site as the WordPress server: one shared rate-limit bucket on `/verify`, and
+the host's country in the statistics. With a verify secret saved, `verify()`
+sends `Authorization: Bearer gv_…`, moves the key to `?apiKey=` and adds
+`client_ip` to the body. GateCHA uses the address for the limiter and the
+country lookup and does not store it.
+
+Three rules worth keeping in mind before changing anything here:
+
+- the address comes from `REMOTE_ADDR` only. Never read `X-Forwarded-For` or a
+  similar header in the plugin: a visitor can send any value, and the site would
+  vouch for it. Sites behind a proxy or CDN use the `gatecha_client_ip` filter;
+- no secret, no address: without the option the request is byte for byte what
+  it was before, so nothing about the visitor leaves the site by default;
+- every GateCHA version reads `?apiKey=` before the `Authorization` header, so
+  an older instance ignores the secret and the field and verifies as before. A
+  wrong or revoked secret is ignored by GateCHA too (it logs a warning), never
+  a failed verification.
 
 ## CAPTCHA Flow
 

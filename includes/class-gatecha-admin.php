@@ -112,6 +112,37 @@ add_action( 'admin_init', function () {
 		)
 	);
 
+	register_setting( 'gatecha_options', GateCHA::$option_verify_secret, array(
+		'type'              => 'string',
+		'sanitize_callback' => function ( $value ) {
+			$value = sanitize_text_field( (string) $value );
+			if ( '' !== $value && 0 !== strpos( $value, 'gv_' ) ) {
+				add_settings_error(
+					GateCHA::$option_verify_secret,
+					'gatecha_verify_secret_invalid',
+					__( 'The verify secret starts with gv_. The previous value was kept.', 'gatecha-captcha' )
+				);
+				return (string) get_option( GateCHA::$option_verify_secret, '' );
+			}
+			return $value;
+		},
+		'default'           => '',
+	) );
+
+	add_settings_field(
+		GateCHA::$option_verify_secret,
+		__( 'Verify Secret', 'gatecha-captcha' ),
+		'gatecha_settings_field_callback',
+		'gatecha_admin',
+		'gatecha_section_general',
+		array(
+			'name' => GateCHA::$option_verify_secret,
+			'label_for' => GateCHA::$option_verify_secret,
+			'type' => 'password',
+			'hint' => __( 'Optional, GateCHA 0.14.0 or later. Sends each visitor\'s IP address to your GateCHA server with the verification, so rate limits and country statistics apply to the visitor instead of this server. GateCHA does not store it. Generate it on the key\'s page in your GateCHA dashboard (starts with gv_).', 'gatecha-captcha' ),
+		)
+	);
+
 	register_setting( 'gatecha_options', GateCHA::$option_fail_mode, array(
 		'type'              => 'string',
 		'sanitize_callback' => function ( $value ) {

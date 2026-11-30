@@ -50,6 +50,7 @@ class GateCHA {
 	public static $option_url       = 'gatecha_url';
 	public static $option_api_key   = 'gatecha_api_key';
 	public static $option_stats_token = 'gatecha_stats_token';
+	public static $option_verify_secret = 'gatecha_verify_secret';
 	public static $option_fail_mode   = 'gatecha_fail_mode';
 	public static $option_auto_verify = 'gatecha_auto_verify';
 	public static $option_hide_branding = 'gatecha_hide_branding';
@@ -163,6 +164,44 @@ class GateCHA {
 	 */
 	public function get_stats_token() {
 		return trim( (string) get_option( self::$option_stats_token ) );
+	}
+
+	/**
+	 * Get the configured verify secret (gv_), empty when none is set.
+	 *
+	 * @return string
+	 */
+	public function get_verify_secret() {
+		return trim( (string) get_option( self::$option_verify_secret ) );
+	}
+
+	/**
+	 * The visitor's address to report to GateCHA with the verify secret, or
+	 * an empty string when there is none worth sending.
+	 *
+	 * Only REMOTE_ADDR is read: it is the one address a visitor cannot choose.
+	 * Forwarded headers (X-Forwarded-For and the like) are deliberately left
+	 * alone, since anyone can send them, and GateCHA would then be told a new
+	 * address on every request, with this site vouching for it. A site behind
+	 * a reverse proxy or a CDN, where REMOTE_ADDR is the proxy, names the right
+	 * source itself through the `gatecha_client_ip` filter.
+	 *
+	 * @return string A valid IPv4 or IPv6 address, or ''.
+	 */
+	public function get_client_ip() {
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		/**
+		 * Filters the visitor address reported to GateCHA on verification.
+		 *
+		 * Return an empty string to report none. Only used when a verify
+		 * secret is saved in the settings.
+		 *
+		 * @param string $ip The connecting address (REMOTE_ADDR).
+		 */
+		$ip = trim( (string) apply_filters( 'gatecha_client_ip', $ip ) );
+
+		return false !== filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : '';
 	}
 
 	/**
@@ -384,12 +423,30 @@ class GateCHA {
 			$request_body['his_signals'] = $signals;
 		}
 
+		// With a verify secret (GateCHA 0.14.0 or later), the visitor's address
+		// travels with the verification, so GateCHA rate-limits and geolocates
+		// the visitor instead of this server. The secret takes the place of the
+		// key in the Authorization header and the key moves to the query
+		// string, which every GateCHA version reads first: an older instance
+		// ignores both the secret and the address, and verifies as before.
+		$endpoint = $url . '/api/v1/verify';
+		$bearer   = $api_key;
+		$secret   = $this->get_verify_secret();
+		if ( '' !== $secret ) {
+			$endpoint = add_query_arg( 'apiKey', rawurlencode( $api_key ), $endpoint );
+			$bearer   = $secret;
+			$ip       = $this->get_client_ip();
+			if ( '' !== $ip ) {
+				$request_body['client_ip'] = $ip;
+			}
+		}
+
 		$response = wp_remote_post(
-			$url . '/api/v1/verify',
+			$endpoint,
 			array(
 				'body'    => wp_json_encode( $request_body ),
 				'headers' => array(
-					'Authorization' => 'Bearer ' . $api_key,
+					'Authorization' => 'Bearer ' . $bearer,
 					'Content-Type'  => 'application/json',
 					'Accept'        => 'application/json',
 					'Referer'       => home_url(),

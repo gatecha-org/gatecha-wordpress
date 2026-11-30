@@ -19,7 +19,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: gatecha-captcha.php includes/class-gatecha-admin.php:17
-#: includes/class-gatecha-admin.php:523 includes/class-gatecha-stats.php:77
+#: includes/class-gatecha-admin.php:554 includes/class-gatecha-stats.php:77
 msgid "GateCHA CAPTCHA"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "https://gatecha.org"
 msgstr ""
 
-#: gatecha-captcha.php:99 includes/class-gatecha-admin.php:534
+#: gatecha-captcha.php:99 includes/class-gatecha-admin.php:565
 msgid "Settings"
 msgstr "Réglages"
 
@@ -95,19 +95,42 @@ msgstr ""
 "Facultatif. Affiche vos statistiques CAPTCHA dans WordPress. Générez-le sur "
 "la page de la clé dans votre tableau de bord GateCHA (commence par gs_)."
 
-#: includes/class-gatecha-admin.php:125
+#: includes/class-gatecha-admin.php:123
+msgid "The verify secret starts with gv_. The previous value was kept."
+msgstr ""
+"Le secret de vérification commence par gv_. La valeur précédente a été "
+"conservée."
+
+#: includes/class-gatecha-admin.php:134
+msgid "Verify Secret"
+msgstr "Secret de vérification"
+
+#: includes/class-gatecha-admin.php:142
+msgid ""
+"Optional, GateCHA 0.14.0 or later. Sends each visitor's IP address to your "
+"GateCHA server with the verification, so rate limits and country statistics "
+"apply to the visitor instead of this server. GateCHA does not store it. "
+"Generate it on the key's page in your GateCHA dashboard (starts with gv_)."
+msgstr ""
+"Facultatif, GateCHA 0.14.0 ou version ultérieure. Envoie l'adresse IP de "
+"chaque visiteur à votre serveur GateCHA avec la vérification, afin que les "
+"limites de requêtes et les statistiques par pays s'appliquent au visiteur et "
+"non à ce serveur. GateCHA ne la conserve pas. Générez-le sur la page de la "
+"clé dans votre tableau de bord GateCHA (commence par gv_)."
+
+#: includes/class-gatecha-admin.php:156
 msgid "Failure Mode"
 msgstr "Comportement en cas de panne"
 
-#: includes/class-gatecha-admin.php:133
+#: includes/class-gatecha-admin.php:164
 msgid "Fail closed — block submissions when server is unreachable"
 msgstr "Fermé — bloquer les envois quand le serveur est injoignable"
 
-#: includes/class-gatecha-admin.php:134
+#: includes/class-gatecha-admin.php:165
 msgid "Fail open — allow submissions when server is unreachable"
 msgstr "Ouvert — autoriser les envois quand le serveur est injoignable"
 
-#: includes/class-gatecha-admin.php:136
+#: includes/class-gatecha-admin.php:167
 msgid ""
 "Determines how forms behave if the GateCHA server cannot be reached. \"Fail "
 "closed\" is safer but may block legitimate users during an outage."
@@ -116,11 +139,11 @@ msgstr ""
 "injoignable. « Fermé » est plus sûr, mais peut bloquer des visiteurs "
 "légitimes pendant une panne."
 
-#: includes/class-gatecha-admin.php:148
+#: includes/class-gatecha-admin.php:179
 msgid "Auto Verify"
 msgstr "Vérification automatique"
 
-#: includes/class-gatecha-admin.php:154
+#: includes/class-gatecha-admin.php:185
 msgid ""
 "Automatically start verification when the user focuses the form. When "
 "disabled, the user must click the checkbox manually."
@@ -128,11 +151,11 @@ msgstr ""
 "Lance la vérification dès que le visiteur entre dans le formulaire. Si "
 "l’option est désactivée, il doit cocher la case lui-même."
 
-#: includes/class-gatecha-admin.php:166
+#: includes/class-gatecha-admin.php:197
 msgid "Hide Branding"
 msgstr "Masquer la marque"
 
-#: includes/class-gatecha-admin.php:172
+#: includes/class-gatecha-admin.php:203
 msgid ""
 "Hide the ALTCHA logo and \"Protected by ALTCHA\" footer. Keeping branding "
 "visible is recommended."
@@ -140,11 +163,11 @@ msgstr ""
 "Masque le logo ALTCHA et la mention « Protected by ALTCHA ». Il est "
 "recommandé de les laisser visibles."
 
-#: includes/class-gatecha-admin.php:181
+#: includes/class-gatecha-admin.php:212
 msgid "Interaction Signals"
 msgstr "Signaux d’interaction"
 
-#: includes/class-gatecha-admin.php:183
+#: includes/class-gatecha-admin.php:214
 msgid ""
 "Proof-of-work proves a browser did the work. It does not prove a human "
 "filled the form in. Interaction signals add a second opinion: how the form "
@@ -157,7 +180,7 @@ msgstr ""
 "compteurs et de durées. Jamais le texte saisi, jamais les coordonnées du "
 "pointeur, jamais d’adresse IP."
 
-#: includes/class-gatecha-admin.php:184
+#: includes/class-gatecha-admin.php:215
 msgid ""
 "Requires GateCHA 0.7.0 or later. Scores show up on your dashboard under HIS "
 "Monitor."
@@ -165,11 +188,11 @@ msgstr ""
 "Nécessite GateCHA 0.7.0 ou ultérieur. Les scores apparaissent dans votre "
 "tableau de bord, rubrique « HIS Monitor »."
 
-#: includes/class-gatecha-admin.php:197
+#: includes/class-gatecha-admin.php:228
 msgid "Collect Interaction Signals"
 msgstr "Collecter les signaux d’interaction"
 
-#: includes/class-gatecha-admin.php:203
+#: includes/class-gatecha-admin.php:234
 msgid ""
 "Load the collector from your GateCHA instance and send the aggregates along "
 "with each verification. On its own this changes nothing about who gets "
@@ -179,11 +202,11 @@ msgstr ""
 "avec chaque vérification. À lui seul, ce réglage ne change rien à qui "
 "passe : les scores sont enregistrés, jamais appliqués."
 
-#: includes/class-gatecha-admin.php:215
+#: includes/class-gatecha-admin.php:246
 msgid "Reject Suspected Automation"
 msgstr "Rejeter l’automatisation suspectée"
 
-#: includes/class-gatecha-admin.php:221
+#: includes/class-gatecha-admin.php:252
 msgid ""
 "Fail verification when GateCHA flags a submission as automated. Needs the "
 "setting above. Turn it on once you have watched your own scores for a few "
@@ -196,103 +219,103 @@ msgstr ""
 "silencieux, le visiteur ne peut tout simplement pas envoyer le formulaire et "
 "ne vous le dira jamais."
 
-#: includes/class-gatecha-admin.php:230
+#: includes/class-gatecha-admin.php:261
 msgid "WordPress"
 msgstr "WordPress"
 
-#: includes/class-gatecha-admin.php:232
+#: includes/class-gatecha-admin.php:263
 msgid "Enable CAPTCHA on built-in WordPress forms."
 msgstr "Activer le CAPTCHA sur les formulaires natifs de WordPress."
 
-#: includes/class-gatecha-admin.php:238 includes/class-gatecha-admin.php:278
+#: includes/class-gatecha-admin.php:269 includes/class-gatecha-admin.php:309
 msgid "Login"
 msgstr "Connexion"
 
-#: includes/class-gatecha-admin.php:239 includes/class-gatecha-admin.php:279
+#: includes/class-gatecha-admin.php:270 includes/class-gatecha-admin.php:310
 msgid "Registration"
 msgstr "Inscription"
 
-#: includes/class-gatecha-admin.php:240 includes/class-gatecha-admin.php:280
+#: includes/class-gatecha-admin.php:271 includes/class-gatecha-admin.php:311
 msgid "Password Reset"
 msgstr "Réinitialisation du mot de passe"
 
-#: includes/class-gatecha-admin.php:241
+#: includes/class-gatecha-admin.php:272
 msgid "Comments"
 msgstr "Commentaires"
 
-#: includes/class-gatecha-admin.php:268
+#: includes/class-gatecha-admin.php:299
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/class-gatecha-admin.php:271
+#: includes/class-gatecha-admin.php:302
 msgid "WooCommerce is not active."
 msgstr "WooCommerce n’est pas actif."
 
-#: includes/class-gatecha-admin.php:308
+#: includes/class-gatecha-admin.php:339
 msgid "Integrations"
 msgstr "Intégrations"
 
-#: includes/class-gatecha-admin.php:310
+#: includes/class-gatecha-admin.php:341
 msgid "Enable CAPTCHA on third-party form plugins."
 msgstr "Activer le CAPTCHA sur les extensions de formulaires tierces."
 
-#: includes/class-gatecha-admin.php:317
+#: includes/class-gatecha-admin.php:348
 msgid "Contact Form 7"
 msgstr "Contact Form 7"
 
-#: includes/class-gatecha-admin.php:321
+#: includes/class-gatecha-admin.php:352
 msgid "WPForms"
 msgstr "WPForms"
 
-#: includes/class-gatecha-admin.php:325
+#: includes/class-gatecha-admin.php:356
 msgid "Gravity Forms"
 msgstr "Gravity Forms"
 
-#: includes/class-gatecha-admin.php:329
+#: includes/class-gatecha-admin.php:360
 msgid "Elementor Pro Forms"
 msgstr "Formulaires Elementor Pro"
 
-#: includes/class-gatecha-admin.php:333
+#: includes/class-gatecha-admin.php:364
 msgid "Forminator"
 msgstr "Forminator"
 
-#: includes/class-gatecha-admin.php:337
+#: includes/class-gatecha-admin.php:368
 msgid "Formidable Forms"
 msgstr "Formidable Forms"
 
-#: includes/class-gatecha-admin.php:341
+#: includes/class-gatecha-admin.php:372
 msgid "HTML Forms"
 msgstr "HTML Forms"
 
-#: includes/class-gatecha-admin.php:364
+#: includes/class-gatecha-admin.php:395
 msgid "Plugin not active."
 msgstr "Extension non active."
 
-#: includes/class-gatecha-admin.php:496
+#: includes/class-gatecha-admin.php:527
 msgid "Enable"
 msgstr "Activer"
 
-#: includes/class-gatecha-admin.php:518
+#: includes/class-gatecha-admin.php:549
 msgid "fail open (submissions allowed)"
 msgstr "ouvert (envois autorisés)"
 
-#: includes/class-gatecha-admin.php:519
+#: includes/class-gatecha-admin.php:550
 msgid "fail closed (submissions blocked)"
 msgstr "fermé (envois bloqués)"
 
 #. translators: 1: error detail, 2: human-readable time ago, 3: current failure mode
-#: includes/class-gatecha-admin.php:527
+#: includes/class-gatecha-admin.php:558
 #, php-format
 msgid "Server unreachable (%1$s). Last error %2$s ago. Current mode: %3$s."
 msgstr ""
 "Serveur injoignable (%1$s). Dernière erreur il y a %2$s. Mode actuel : %3$s."
 
-#: includes/class-gatecha-admin.php:562
+#: includes/class-gatecha-admin.php:593
 msgid "Statistics"
 msgstr "Statistiques"
 
 #. translators: %s: plugin version number
-#: includes/class-gatecha-admin.php:580
+#: includes/class-gatecha-admin.php:611
 #, php-format
 msgid "GateCHA CAPTCHA for WordPress — v%s"
 msgstr "GateCHA CAPTCHA pour WordPress — v%s"
@@ -485,17 +508,17 @@ msgstr "%1$s : %2$d vérifiés, %3$d échoués"
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: includes/class-gatecha.php:556 includes/class-gatecha.php:597
+#: includes/class-gatecha.php:613 includes/class-gatecha.php:654
 msgid "I'm not a robot"
 msgstr "Je ne suis pas un robot"
 
 #. translators: %s: the CAPTCHA checkbox label, "I'm not a robot"
-#: includes/class-gatecha.php:561
+#: includes/class-gatecha.php:618
 #, php-format
 msgid "Please complete the “%s” check, then submit again."
 msgstr "Effectuez la vérification « %s », puis renvoyez le formulaire."
 
-#: includes/class-gatecha.php:563
+#: includes/class-gatecha.php:620
 msgid ""
 "The anti-spam check is temporarily unavailable. Please try again in a few "
 "minutes."
@@ -504,89 +527,89 @@ msgstr ""
 "quelques minutes."
 
 #. translators: %s: the CAPTCHA checkbox label, "I'm not a robot"
-#: includes/class-gatecha.php:566
+#: includes/class-gatecha.php:623
 #, php-format
 msgid "The “%s” check did not pass. Please run it again, then submit."
 msgstr ""
 "La vérification « %s » n'a pas abouti. Relancez-la, puis renvoyez le "
 "formulaire."
 
-#: includes/class-gatecha.php:568
+#: includes/class-gatecha.php:625
 msgid "CAPTCHA verification failed."
 msgstr "La vérification CAPTCHA a échoué."
 
-#: includes/class-gatecha.php:588
+#: includes/class-gatecha.php:645
 msgid "ALTCHA (official website)"
 msgstr "ALTCHA (site officiel)"
 
-#: includes/class-gatecha.php:589
+#: includes/class-gatecha.php:646
 msgid "Cancel"
 msgstr "Annuler"
 
-#: includes/class-gatecha.php:590
+#: includes/class-gatecha.php:647
 msgid "Enter code"
 msgstr "Saisir le code"
 
-#: includes/class-gatecha.php:591
+#: includes/class-gatecha.php:648
 msgid "Enter code you hear. Press Space to play audio."
 msgstr ""
 "Saisissez le code que vous entendez. Appuyez sur Espace pour lancer l’audio."
 
-#: includes/class-gatecha.php:592
+#: includes/class-gatecha.php:649
 msgid "To proceed, please enter the code from the image below."
 msgstr "Pour continuer, saisissez le code de l’image ci-dessous."
 
-#: includes/class-gatecha.php:593
+#: includes/class-gatecha.php:650
 msgid "Verification failed. Try again later."
 msgstr "La vérification a échoué. Réessayez plus tard."
 
-#: includes/class-gatecha.php:594
+#: includes/class-gatecha.php:651
 msgid "Verification expired. Try again."
 msgstr "La vérification a expiré. Réessayez."
 
-#: includes/class-gatecha.php:595
+#: includes/class-gatecha.php:652
 msgid ""
 "Protected by <a href=\"https://altcha.org\" target=\"_blank\">ALTCHA</a>"
 msgstr ""
 "Protégé par <a href=\"https://altcha.org\" target=\"_blank\">ALTCHA</a>"
 
-#: includes/class-gatecha.php:596
+#: includes/class-gatecha.php:653
 msgid "Get an audio challenge"
 msgstr "Obtenir un défi audio"
 
-#: includes/class-gatecha.php:598
+#: includes/class-gatecha.php:655
 msgid "Loading..."
 msgstr "Chargement…"
 
-#: includes/class-gatecha.php:599
+#: includes/class-gatecha.php:656
 msgid "Reload"
 msgstr "Recharger"
 
-#: includes/class-gatecha.php:600
+#: includes/class-gatecha.php:657
 msgid "Verification required!"
 msgstr "Vérification requise !"
 
-#: includes/class-gatecha.php:601
+#: includes/class-gatecha.php:658
 msgid "Verified"
 msgstr "Vérifié"
 
-#: includes/class-gatecha.php:602
+#: includes/class-gatecha.php:659
 msgid "Verify"
 msgstr "Vérifier"
 
-#: includes/class-gatecha.php:603
+#: includes/class-gatecha.php:660
 msgid "Verifying..."
 msgstr "Vérification…"
 
-#: includes/class-gatecha.php:604
+#: includes/class-gatecha.php:661
 msgid "Verifying... please wait."
 msgstr "Vérification… veuillez patienter."
 
-#: includes/class-gatecha.php:691
+#: includes/class-gatecha.php:748
 msgid "This form requires JavaScript."
 msgstr "Ce formulaire nécessite JavaScript."
 
-#: includes/class-gatecha.php:747
+#: includes/class-gatecha.php:804
 msgid ""
 "The anti-spam check is unavailable right now. You can still send this form."
 msgstr ""

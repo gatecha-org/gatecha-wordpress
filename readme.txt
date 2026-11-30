@@ -108,6 +108,16 @@ Yes, with GateCHA 0.12.0 or later. On your GateCHA dashboard, open the key this 
 
 The token is read-only and only opens this key's statistics. It never leaves your WordPress server: the numbers are fetched server-side and kept for 10 minutes. Leave the field empty and no statistics request is made.
 
+= My visitors get "too many requests", or the countries shown are wrong. Why? =
+
+The verification is sent by your WordPress server, so your GateCHA server sees every visitor of your site as one address: they share a single rate limit (60 verifications per minute by default), and the country statistics show where your site is hosted.
+
+With GateCHA 0.14.0 or later, open the key this site uses on your GateCHA dashboard, click **Generate** next to **Verify secret**, and paste it (it starts with `gv_`) in **Settings → GateCHA → Verify Secret**. Your WordPress server then sends each visitor's IP address with the verification, so every visitor gets their own rate limit and the right country. GateCHA uses the address and discards it; nothing is stored. Leave the field empty and no address is sent.
+
+If your site is behind a reverse proxy or a CDN, the address your web server sees is the proxy's. Tell the plugin where the real one is with the `gatecha_client_ip` filter, and only trust a header your own proxy sets:
+
+`add_filter( 'gatecha_client_ip', function ( $ip ) { return $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $ip; } );`
+
 = Can I use this with a custom form? =
 
 Yes, use the `[gatecha]` shortcode to place the widget anywhere. Then verify the `altcha` POST field server-side.
@@ -144,6 +154,10 @@ One more request happens only when **Collect Interaction Signals** is enabled, w
 One more request happens only when a **Stats Token** is saved in the settings, which it is not by default:
 
 4. **GET /api/v1/stats** — Called from your WordPress server, at most once every 10 minutes and only when an administrator opens the WordPress dashboard or Settings → GateCHA, to read this key's statistics (counts of challenges, verified and failed submissions per day, and per country). It sends the stats token and nothing about your visitors.
+
+One more piece of data is sent only when a **Verify Secret** is saved in the settings, which it is not by default:
+
+* **The visitor's IP address**, added to the POST /api/v1/verify call of item 2, with the verify secret. Without it, your GateCHA server sees every verification as coming from your WordPress server, so all your visitors share one rate limit and the country statistics show where your site is hosted. GateCHA uses the address for the rate limit and the country lookup, then discards it: it is not stored and not written to its logs. The address is the one your web server sees for the request (`REMOTE_ADDR`); forwarded headers are not read.
 
 One more service is contacted only if an administrator clicks **Use GateCHA Cloud** on Settings → GateCHA:
 
