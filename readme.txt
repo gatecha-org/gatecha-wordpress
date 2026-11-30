@@ -4,7 +4,7 @@ Tags: captcha, recaptcha, anti-spam, gdpr, contact form 7
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,6 +196,10 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 
 == Changelog ==
 
+= 1.7.1 =
+* Fix: saving Settings → GateCHA while no GateCHA server was set switched off every form you had ticked. It could happen after emptying the server URL or API key and saving again, for another setting or with only one of the two fields filled in. The ticked forms are now kept, so they are protected again as soon as the server is back.
+* If your forms were ticked and your server settings were emptied at some point under 1.7.0, check the boxes on Settings → GateCHA once.
+
 = 1.7.0 =
 * The plugin now says so when it is not protecting anything. Until a GateCHA server is set, a notice on the Plugins screen and the Dashboard, and a warning on Settings → GateCHA, tell you no form is protected yet and offer the two ways to fix it: a free 30-day GateCHA Cloud trial, no card needed, or your own server. The notice can be dismissed for good.
 * The form checkboxes are greyed out until a server is set, and unlock as soon as you type its URL and API key, so everything can still be saved in one go.
@@ -245,6 +249,9 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 * `[gatecha]` shortcode for custom form placement.
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Fix: saving the settings without a GateCHA server no longer switches your ticked forms off.
 
 = 1.7.0 =
 Clearer first setup: the plugin tells you when no form is protected yet and how to fix it. Nothing changes for sites already configured.
