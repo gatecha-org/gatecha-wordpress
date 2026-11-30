@@ -4,7 +4,7 @@ Tags: captcha, recaptcha, anti-spam, gdpr, contact form 7
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,6 +196,13 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 
 == Changelog ==
 
+= 1.7.0 =
+* The plugin now says so when it is not protecting anything. Until a GateCHA server is set, a notice on the Plugins screen and the Dashboard, and a warning on Settings → GateCHA, tell you no form is protected yet and offer the two ways to fix it: a free 30-day GateCHA Cloud trial, no card needed, or your own server. The notice can be dismissed for good.
+* The form checkboxes are greyed out until a server is set, and unlock as soon as you type its URL and API key, so everything can still be saved in one go.
+* Coming back from the GateCHA Cloud sign-up, your login and comments (and the WooCommerce login, if WooCommerce is active) are protected at once. Options are only ever switched on.
+* Nothing changes for sites that already have a server configured.
+* Translated in German and French.
+
 = 1.6.0 =
 * Visitors blocked by "too many requests" on a busy site, or countries that all show where your site is hosted? Your WordPress server sends the verifications, so GateCHA saw all your visitors as one address. With GateCHA 0.14.0 or later, generate a verify secret on the key's page of your GateCHA dashboard and paste it in Settings → GateCHA → Verify Secret: each visitor's IP address then travels with the verification, so the rate limit is counted per visitor address and the country is the visitor's. GateCHA uses the address and discards it.
 * Optional and off by default: without a verify secret, nothing about your visitors is sent and verification works exactly as before, on any GateCHA version.
@@ -238,6 +245,9 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 * `[gatecha]` shortcode for custom form placement.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Clearer first setup: the plugin tells you when no form is protected yet and how to fix it. Nothing changes for sites already configured.
 
 = 1.6.0 =
 Optional verify secret (GateCHA 0.14.0): rate limits and countries per visitor instead of one for your whole site. Nothing changes until you set it.
