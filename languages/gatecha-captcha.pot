@@ -291,19 +291,19 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-gatecha-cloud.php:195
+#: includes/class-gatecha-cloud.php:203
 msgid "Connected to GateCHA Cloud. Choose below which forms to protect, then save."
 msgstr ""
 
-#: includes/class-gatecha-cloud.php:196
+#: includes/class-gatecha-cloud.php:204
 msgid "The connection could not be confirmed: it expired, or was started from another browser. Start again."
 msgstr ""
 
-#: includes/class-gatecha-cloud.php:197
+#: includes/class-gatecha-cloud.php:205
 msgid "GateCHA Cloud could not be reached to finish the connection. Start again in a few minutes, or paste the values from your confirmation email."
 msgstr ""
 
-#: includes/class-gatecha-cloud.php:198
+#: includes/class-gatecha-cloud.php:206
 msgid "GateCHA Cloud did not confirm the connection. Start again, or paste the values from your confirmation email."
 msgstr ""
 

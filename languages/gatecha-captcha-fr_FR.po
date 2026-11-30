@@ -365,14 +365,14 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr "Vous n'avez pas l'autorisation de faire cela."
 
-#: includes/class-gatecha-cloud.php:195
+#: includes/class-gatecha-cloud.php:203
 msgid ""
 "Connected to GateCHA Cloud. Choose below which forms to protect, then save."
 msgstr ""
 "Connecté à GateCHA Cloud. Choisissez ci-dessous les formulaires à protéger, "
 "puis enregistrez."
 
-#: includes/class-gatecha-cloud.php:196
+#: includes/class-gatecha-cloud.php:204
 msgid ""
 "The connection could not be confirmed: it expired, or was started from "
 "another browser. Start again."
@@ -380,7 +380,7 @@ msgstr ""
 "La connexion n'a pas pu être confirmée : elle a expiré, ou a été lancée "
 "depuis un autre navigateur. Recommencez."
 
-#: includes/class-gatecha-cloud.php:197
+#: includes/class-gatecha-cloud.php:205
 msgid ""
 "GateCHA Cloud could not be reached to finish the connection. Start again in "
 "a few minutes, or paste the values from your confirmation email."
@@ -388,7 +388,7 @@ msgstr ""
 "GateCHA Cloud est injoignable pour terminer la connexion. Recommencez dans "
 "quelques minutes, ou collez les valeurs reçues dans l'e-mail de confirmation."
 
-#: includes/class-gatecha-cloud.php:198
+#: includes/class-gatecha-cloud.php:206
 msgid ""
 "GateCHA Cloud did not confirm the connection. Start again, or paste the "
 "values from your confirmation email."
