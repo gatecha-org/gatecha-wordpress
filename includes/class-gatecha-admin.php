@@ -640,11 +640,13 @@ function gatecha_options_page_html() {
 			// Unlock the form checkboxes once both server fields are filled in,
 			// so a self-hosted setup can be saved in one go. While a checkbox
 			// is locked, the hidden field next to it keeps its saved value; the
-			// two are never enabled together.
+			// two are never enabled together. A box that locks again (a server
+			// field emptied after ticking or unticking it) goes back to its
+			// saved state, so what the page shows is what a save will keep.
 			wp_print_inline_script_tag(
 				'(function(){var u=document.getElementById(' . wp_json_encode( GateCHA::$option_url ) . '),k=document.getElementById(' . wp_json_encode( GateCHA::$option_api_key ) . ');'
 				. 'if(!u||!k){return;}var b=document.querySelectorAll("[data-gatecha-needs-server]"),h=document.querySelectorAll("[data-gatecha-keeps-value]");'
-				. 'function s(){var on=u.value.trim()!==""&&k.value.trim()!=="",i;for(i=0;i<b.length;i++){b[i].disabled=!on;}for(i=0;i<h.length;i++){h[i].disabled=on;}}'
+				. 'function s(){var on=u.value.trim()!==""&&k.value.trim()!=="",i;for(i=0;i<b.length;i++){b[i].disabled=!on;if(!on){b[i].checked=b[i].defaultChecked;}}for(i=0;i<h.length;i++){h[i].disabled=on;}}'
 				. 'u.addEventListener("input",s);k.addEventListener("input",s);s();})();'
 			);
 		}

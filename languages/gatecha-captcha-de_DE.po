@@ -333,7 +333,7 @@ msgid "Statistics"
 msgstr "Statistiken"
 
 #. translators: %s: plugin version number
-#: includes/class-gatecha-admin.php:657
+#: includes/class-gatecha-admin.php:659
 #, php-format
 msgid "GateCHA CAPTCHA for WordPress — v%s"
 msgstr "GateCHA CAPTCHA für WordPress — v%s"
