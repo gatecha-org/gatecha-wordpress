@@ -4,7 +4,7 @@ Tags: captcha, gatecha, altcha, spam, proof-of-work
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,13 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 
 == Changelog ==
 
+= 1.6.0 =
+* Visitors blocked by "too many requests" on a busy site, or countries that all show where your site is hosted? Your WordPress server sends the verifications, so GateCHA saw all your visitors as one address. With GateCHA 0.14.0 or later, generate a verify secret on the key's page of your GateCHA dashboard and paste it in Settings → GateCHA → Verify Secret: each visitor's IP address then travels with the verification, so the rate limit is counted per visitor address and the country is the visitor's. GateCHA uses the address and discards it.
+* Optional and off by default: without a verify secret, nothing about your visitors is sent and verification works exactly as before, on any GateCHA version.
+* Behind a reverse proxy or a CDN, name the real visitor address with the new `gatecha_client_ip` filter (see the FAQ). The plugin itself only reads the address your web server sees, never a forwarded header.
+* GateCHA Cloud: the one-click connection saves the verify secret too, when the service provides one.
+* Translated in German and French.
+
 = 1.5.0 =
 * No GateCHA server yet? Settings → GateCHA now offers two ways to get one: host it yourself, free, as before, or use GateCHA Cloud, an optional paid service for businesses, hosted in France, with a free 30-day trial and no card needed. One click, sign up, and you come back with the GateCHA URL, API key and stats token filled in. The values are exchanged between your WordPress server and the service, never through the browser. Nothing is sent before you click.
 * Translated in German and French.
@@ -219,6 +226,9 @@ This is the unmodified production build distributed on npm as the [`altcha`](htt
 * `[gatecha]` shortcode for custom form placement.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Optional verify secret (GateCHA 0.14.0): rate limits and countries per visitor instead of one for your whole site. Nothing changes until you set it.
 
 = 1.5.0 =
 Adds an optional one-click connection to GateCHA Cloud for sites without a GateCHA server. Nothing changes for sites already configured.
