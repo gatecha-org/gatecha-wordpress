@@ -535,6 +535,16 @@ function gatecha_settings_checkbox_callback( array $args ) {
 	$hint     = isset( $args['hint'] ) ? $args['hint'] : '';
 	$value    = (int) get_option( $name, 0 );
 	?>
+	<?php if ( $locked && 1 === $value ) : ?>
+		<?php
+		// A disabled checkbox is not submitted, so saving the page while the
+		// box is locked would switch a form off behind the admin's back. This
+		// field carries the saved value instead. The settings page script
+		// disables it when it unlocks the checkbox, which then speaks for
+		// itself: unticking it must not be overruled.
+		?>
+		<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="1" data-gatecha-keeps-value="1">
+	<?php endif; ?>
 	<label for="<?php echo esc_attr( $name ); ?>">
 		<input type="checkbox"
 			   name="<?php echo esc_attr( $name ); ?>"
@@ -628,11 +638,15 @@ function gatecha_options_page_html() {
 		<?php
 		if ( ! GateCHA::$instance->is_configured() ) {
 			// Unlock the form checkboxes once both server fields are filled in,
-			// so a self-hosted setup can be saved in one go.
+			// so a self-hosted setup can be saved in one go. While a checkbox
+			// is locked, the hidden field next to it keeps its saved value; the
+			// two are never enabled together. A box that locks again (a server
+			// field emptied after ticking or unticking it) goes back to its
+			// saved state, so what the page shows is what a save will keep.
 			wp_print_inline_script_tag(
 				'(function(){var u=document.getElementById(' . wp_json_encode( GateCHA::$option_url ) . '),k=document.getElementById(' . wp_json_encode( GateCHA::$option_api_key ) . ');'
-				. 'if(!u||!k){return;}var b=document.querySelectorAll("[data-gatecha-needs-server]");'
-				. 'function s(){var on=u.value.trim()!==""&&k.value.trim()!=="";for(var i=0;i<b.length;i++){b[i].disabled=!on;}}'
+				. 'if(!u||!k){return;}var b=document.querySelectorAll("[data-gatecha-needs-server]"),h=document.querySelectorAll("[data-gatecha-keeps-value]");'
+				. 'function s(){var on=u.value.trim()!==""&&k.value.trim()!=="",i;for(i=0;i<b.length;i++){b[i].disabled=!on;if(!on){b[i].checked=b[i].defaultChecked;}}for(i=0;i<h.length;i++){h[i].disabled=on;}}'
 				. 'u.addEventListener("input",s);k.addEventListener("input",s);s();})();'
 			);
 		}

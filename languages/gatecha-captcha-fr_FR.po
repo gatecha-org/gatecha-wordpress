@@ -19,7 +19,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: gatecha-captcha.php includes/class-gatecha-admin.php:17
-#: includes/class-gatecha-admin.php:575 includes/class-gatecha-stats.php:77
+#: includes/class-gatecha-admin.php:585 includes/class-gatecha-stats.php:77
 msgid "GateCHA CAPTCHA"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "https://gatecha.org"
 msgstr ""
 
-#: gatecha-captcha.php:99 includes/class-gatecha-admin.php:586
+#: gatecha-captcha.php:99 includes/class-gatecha-admin.php:596
 msgid "Settings"
 msgstr "Réglages"
 
@@ -310,31 +310,31 @@ msgstr "HTML Forms"
 msgid "Plugin not active."
 msgstr "Extension non active."
 
-#: includes/class-gatecha-admin.php:548
+#: includes/class-gatecha-admin.php:558
 msgid "Enable"
 msgstr "Activer"
 
-#: includes/class-gatecha-admin.php:570
+#: includes/class-gatecha-admin.php:580
 msgid "fail open (submissions allowed)"
 msgstr "ouvert (envois autorisés)"
 
-#: includes/class-gatecha-admin.php:571
+#: includes/class-gatecha-admin.php:581
 msgid "fail closed (submissions blocked)"
 msgstr "fermé (envois bloqués)"
 
 #. translators: 1: error detail, 2: human-readable time ago, 3: current failure mode
-#: includes/class-gatecha-admin.php:579
+#: includes/class-gatecha-admin.php:589
 #, php-format
 msgid "Server unreachable (%1$s). Last error %2$s ago. Current mode: %3$s."
 msgstr ""
 "Serveur injoignable (%1$s). Dernière erreur il y a %2$s. Mode actuel : %3$s."
 
-#: includes/class-gatecha-admin.php:614
+#: includes/class-gatecha-admin.php:624
 msgid "Statistics"
 msgstr "Statistiques"
 
 #. translators: %s: plugin version number
-#: includes/class-gatecha-admin.php:645
+#: includes/class-gatecha-admin.php:659
 #, php-format
 msgid "GateCHA CAPTCHA for WordPress — v%s"
 msgstr "GateCHA CAPTCHA pour WordPress — v%s"
