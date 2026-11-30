@@ -112,11 +112,11 @@ The token is read-only and only opens this key's statistics. It never leaves you
 
 The verification is sent by your WordPress server, so your GateCHA server sees every visitor of your site as one address: they share a single rate limit (60 verifications per minute by default), and the country statistics show where your site is hosted.
 
-With GateCHA 0.14.0 or later, open the key this site uses on your GateCHA dashboard, click **Generate** next to **Verify secret**, and paste it (it starts with `gv_`) in **Settings → GateCHA → Verify Secret**. Your WordPress server then sends each visitor's IP address with the verification, so every visitor gets their own rate limit and the right country. GateCHA uses the address and discards it; nothing is stored. Leave the field empty and no address is sent.
+With GateCHA 0.14.0 or later, open the key this site uses on your GateCHA dashboard, click **Generate** next to **Verify secret**, and paste it (it starts with `gv_`) in **Settings → GateCHA → Verify Secret**. Your WordPress server then sends each visitor's IP address with the verification, so the rate limit is counted per visitor address instead of once for your whole site, and each verification is attributed to the right country. Visitors who share one public address (an office, a mobile carrier) still share a limit. GateCHA uses the address and discards it; nothing is stored. Leave the field empty and no address is sent.
 
-If your site is behind a reverse proxy or a CDN, the address your web server sees is the proxy's. Tell the plugin where the real one is with the `gatecha_client_ip` filter, and only trust a header your own proxy sets:
+If your site is behind a reverse proxy or a CDN, the address your web server sees is the proxy's. Tell the plugin where the real one is with the `gatecha_client_ip` filter. Read a forwarded header only when the request really comes from your proxy, and make sure the proxy overwrites that header instead of passing on what the visitor sent. Otherwise anyone who reaches your server directly can send the header themselves and pick a new address on every request. This example trusts `X-Real-IP` only from a proxy at 10.0.0.5:
 
-`add_filter( 'gatecha_client_ip', function ( $ip ) { return $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $ip; } );`
+`add_filter( 'gatecha_client_ip', function ( $ip ) { return ( '10.0.0.5' === $ip && isset( $_SERVER['HTTP_X_REAL_IP'] ) ) ? $_SERVER['HTTP_X_REAL_IP'] : $ip; } );`
 
 = Can I use this with a custom form? =
 
@@ -157,7 +157,7 @@ One more request happens only when a **Stats Token** is saved in the settings, w
 
 One more piece of data is sent only when a **Verify Secret** is saved in the settings, which it is not by default:
 
-* **The visitor's IP address**, added to the POST /api/v1/verify call of item 2, with the verify secret. Without it, your GateCHA server sees every verification as coming from your WordPress server, so all your visitors share one rate limit and the country statistics show where your site is hosted. GateCHA uses the address for the rate limit and the country lookup, then discards it: it is not stored and not written to its logs. The address is the one your web server sees for the request (`REMOTE_ADDR`); forwarded headers are not read.
+* **The visitor's IP address**, added to the POST /api/v1/verify call of item 2, with the verify secret. Without it, your GateCHA server sees every verification as coming from your WordPress server, so all your visitors share one rate limit and the country statistics show where your site is hosted. GateCHA uses the address for the rate limit and the country lookup, then discards it: it is not stored and not written to its logs. By default the address is the one your web server sees for the request (`REMOTE_ADDR`), and the plugin reads no forwarded header. Your own code can supply another address through the `gatecha_client_ip` filter, for a site behind a reverse proxy.
 
 One more service is contacted only if an administrator clicks **Use GateCHA Cloud** on Settings → GateCHA:
 
